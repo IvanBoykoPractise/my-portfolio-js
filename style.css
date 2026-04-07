@@ -1,0 +1,285 @@
+/* ============================================================
+   1. БАЗОВІ ТА ГЛОБАЛЬНІ СТИЛІ
+   ============================================================ */
+:root {
+  --color-primary: #1d4e89;
+  --color-accent: #ffb703;
+  --color-bg: #f7f9fc;
+  --color-surface: #ffffff;
+  --color-text: #1f2937;
+  --color-border: #d9e2ec;
+  --color-success: #d4edda;
+  --color-success-text: #155724;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.container {
+  width: min(1100px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+/* ============================================================
+   2. ШАПКА ТА НАВІГАЦІЯ
+   ============================================================ */
+.site-header {
+  background: var(--color-surface);
+  padding: 1rem 0;
+  border-bottom: 2px solid var(--color-border);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Список меню */
+.nav-menu {
+  display: flex; 
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  gap: 25px;
+}
+
+.nav-menu a {
+  text-decoration: none;
+  color: var(--color-primary);
+  font-weight: bold;
+  transition: 0.3s ease;
+  padding: 5px 0;
+}
+
+/* Підсвічування активного пункту (Пункт 2) */
+.nav-menu a:hover, 
+.nav-menu a.is-active {
+  color: var(--color-accent);
+  border-bottom: 2px solid var(--color-accent);
+}
+
+/* Бургер-кнопка (Пункт 3) */
+.burger-menu {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+}
+
+.burger-menu span {
+  display: block;
+  width: 25px;
+  height: 3px;
+  background-color: var(--color-primary);
+  transition: 0.3s;
+}
+
+/* ============================================================
+   3. ТЕМНА ТЕМА (Пункт 4)
+   ============================================================ */
+body.theme-dark {
+  --color-bg: #1a1a1a;
+  --color-surface: #2d2d2d;
+  --color-text: #f5f5f5;
+  --color-border: #444444;
+  --color-primary: #4a90e2;
+}
+
+body.theme-dark .site-header,
+body.theme-dark .card,
+body.theme-dark .accordion-item,
+body.theme-dark footer {
+  background-color: var(--color-surface) !important;
+  color: var(--color-text) !important;
+}
+
+.theme-toggle {
+  background: none;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.3s;
+}
+
+/* ============================================================
+   4. КОНТЕНТ: КАРТКИ ТА ТАБЛИЦІ
+   ============================================================ */
+.card {
+  background: var(--color-surface);
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  margin-top: 30px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+th, td {
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  text-align: left;
+}
+
+th {
+  background: var(--color-primary);
+  color: white;
+}
+
+/* Для фільтрації (Пункт 7) */
+.project-card[style*="display: none"] {
+  display: none !important;
+}
+
+/* ============================================================
+   5. ІНТЕРАКТИВНІ ЕЛЕМЕНТИ (JS)
+   ============================================================ */
+
+/* Акордеон (Пункт 6) */
+.accordion-item {
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.accordion-header {
+  width: 100%;
+  padding: 15px;
+  background: rgba(0,0,0,0.02);
+  border: none;
+  text-align: left;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  color: inherit;
+}
+
+.accordion-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease-out;
+  background: var(--color-surface);
+}
+
+.accordion-item.is-active .accordion-content {
+  max-height: 500px;
+  padding: 15px;
+  border-top: 1px solid var(--color-border);
+}
+
+/* Кнопка "Вгору" (Пункт 5) */
+#back-to-top {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  width: 50px;
+  height: 50px;
+  background: var(--color-accent);
+  color: #000;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 999;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  display: none;
+  font-weight: bold;
+}
+
+/* Модальне вікно (Пункт 8) */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+.modal-content {
+  background: var(--color-surface);
+  padding: 30px;
+  border-radius: 12px;
+  position: relative;
+  max-width: 500px;
+  width: 90%;
+}
+
+.close-modal {
+  position: absolute;
+  top: 10px; right: 15px;
+  font-size: 2rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--color-text);
+}
+
+/* Форма та сповіщення (Пункти 9-10) */
+#form-result {
+  margin-top: 20px;
+  padding: 15px;
+  background: var(--color-success);
+  color: var(--color-success-text);
+  border-radius: 8px;
+  border: 1px solid #c3e6cb;
+}
+
+/* ============================================================
+   6. АДАПТИВНІСТЬ (Media Queries)
+   ============================================================ */
+@media (max-width: 768px) {
+  .burger-menu {
+    display: flex;
+  }
+
+  .nav-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: var(--color-surface);
+    flex-direction: column;
+    padding: 20px;
+    border-bottom: 2px solid var(--color-border);
+    box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+  }
+
+  .nav-menu.is-open {
+    display: flex;
+  }
+}
+
+/* Приховування елементів через атрибут hidden */
+[hidden] {
+  display: none !important;
+}
